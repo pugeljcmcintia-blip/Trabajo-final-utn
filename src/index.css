@@ -1,0 +1,33 @@
+/* Normalización básica */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #d1d7db;
+    color: #111b21; 
+}
+
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    max-width: 1600px; 
+    height: 100vh;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+@media (max-width: 768px) {
+    .home-view .empty-chat {
+        display: none;
+    }
+    .chat-view aside {
+        display: none;
+    }
+}

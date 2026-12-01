@@ -1,0 +1,23 @@
+aside {
+    width: 35%;
+    min-width: 280px;
+    border-right: 1px solid #d1d7db;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    overflow-y: auto;
+}
+
+aside h1 {
+    background-color: #008069;
+    color: #ffffff;
+    padding: 16px;
+    font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    aside {
+        width: 100%;
+        min-width: unset;
+    }
+}
