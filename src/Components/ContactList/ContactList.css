@@ -1,58 +1,138 @@
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+/* ---------- Buscador ---------- */
+
+.contact-list__search {
+    position: relative;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    background-color: var(--wa-panel);
+}
+
+.contact-list__search-icon {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #54656f;
+    pointer-events: none;
+}
+
 .search-input {
-    width: calc(100% - 24px);
-    margin: 12px;
-    padding: 10px 14px;
-    border: 1px solid #ccd0d5;
+    width: 100%;
+    height: 35px;
+    padding: 0 12px 0 46px;
+    border: none;
     border-radius: 8px;
-    background-color: #f0f2f5;
-    color: #111b21;
-    font-size: 0.95rem;
+    background-color: var(--wa-header);
+    color: var(--wa-text);
+    font-size: 15px;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input::placeholder {
+    color: var(--wa-text-3);
 }
 
 .search-input:focus {
-    outline: 2px solid #008069;
-    background-color: #ffffff;
+    outline: none;
+    background-color: var(--wa-panel);
+    box-shadow: inset 0 0 0 1px var(--wa-teal-light);
+}
+
+/* ---------- Lista ---------- */
+
+.contact-list__items {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    background-color: var(--wa-panel);
 }
 
 .contact-card {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
-    padding: 14px 16px;
-    border-bottom: 1px solid #f0f2f5;
-    text-decoration: none;
-    color: #111b21;
+    position: relative;
+    display: grid;
+    grid-template-columns: 49px minmax(0, 1fr) auto;
+    grid-template-areas:
+        "avatar name time"
+        "avatar preview preview";
     align-items: center;
-    
+    column-gap: 13px;
+    min-height: 72px;
+    padding: 10px 16px 10px 13px;
+    text-decoration: none;
+    color: var(--wa-text);
+    transition: background-color 0.12s ease;
+}
+
+/* Separador que arranca después del avatar, como en WhatsApp */
+.contact-card::after {
+    content: "";
+    position: absolute;
+    left: 75px;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--wa-border);
 }
 
 .contact-card:hover {
-    background-color: #ffffff;
+    background-color: var(--wa-hover);
 }
 
-.contact-card h2 {
-    font-size: 1.05rem;
+.contact-card:active {
+    background-color: var(--wa-active);
 }
 
-.contact-card p {
-    font-size: 0.9rem;
-    color: #3b4a54;
+.contact-card__avatar {
+    grid-area: avatar;
 }
 
-.contact-card div:last-child {
-    font-size: 0.78rem;
-    color: #54656f;
+.contact-card__name {
+    grid-area: name;
+    align-self: end;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--wa-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 21px;
 }
 
-.avatar-circle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: #008069;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 1.1rem;
+.contact-card__preview {
+    grid-area: preview;
+    align-self: start;
+    margin-top: 1px;
+    font-size: 14px;
+    line-height: 19px;
+    color: var(--wa-text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact-card__time {
+    grid-area: time;
+    align-self: start;
+    padding-top: 2px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--wa-text-3);
+    white-space: nowrap;
+}
+
+.contact-list__empty {
+    display: block;
+    padding: 24px 16px;
+    color: var(--wa-text-3);
+    font-size: 14px;
+    text-align: center;
 }

@@ -1,32 +1,176 @@
+/* ==========================================================
+   Base global — replicamos la estética de WhatsApp Web
+   ========================================================== */
+
+:root {
+    /* Paleta WhatsApp */
+    --wa-green: #25d366;
+    --wa-teal: #008069;
+    --wa-teal-light: #00a884;
+
+    --wa-bg: #eff2f5;
+    --wa-panel: #ffffff;
+    --wa-header: #f0f2f5;
+    --wa-chat-bg: #efeae2;
+
+    --wa-bubble-in: #ffffff;
+    --wa-bubble-out: #d9fdd3;
+
+    --wa-text: #111b21;
+    --wa-text-2: #3b4a54;
+    --wa-text-3: #667781;
+    --wa-text-4: #8696a0;
+
+    --wa-border: #e9edef;
+    --wa-border-2: #d1d7db;
+    --wa-hover: #f5f6f6;
+    --wa-active: #f0f2f5;
+
+    --wa-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+    --wa-font: "Segoe UI", "Helvetica Neue", Helvetica, "Lucida Grande", Arial, sans-serif;
+}
+
 /* Normalización básica */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html,
+body,
+#root {
+    height: 100%;
 }
 
 body {
-    background-color: #d1d7db;
-    color: #111b21; 
+    font-family: var(--wa-font);
+    font-size: 14px;
+    background-color: var(--wa-bg);
+    color: var(--wa-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--wa-teal-light);
+    outline-offset: 2px;
+}
+
+/* Scrollbars finos estilo WhatsApp */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #ced0d1 transparent;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #ced0d1;
+    border-radius: 6px;
+}
+
+/* ==========================================================
+   Estructura general de la aplicación
+   ========================================================== */
 
 .app-layout {
     display: flex;
     width: 100%;
-    max-width: 1600px; 
+    max-width: 1600px;
     height: 100vh;
+    height: 100dvh;
     margin: 0 auto;
-    background-color: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--wa-panel);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(11, 20, 26, 0.08);
 }
 
+/* ==========================================================
+   Elementos compartidos
+   ========================================================== */
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #54656f;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.icon-button:hover {
+    background-color: rgba(11, 20, 26, 0.06);
+}
+
+.icon-button:active {
+    background-color: rgba(11, 20, 26, 0.1);
+}
+
+.icon-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.avatar-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    background-color: #dfe5e7;
+    color: #54656f;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.avatar-circle--sm {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
 
 @media (max-width: 768px) {
     .home-view .empty-chat {
         display: none;
     }
+
     .chat-view aside {
         display: none;
     }

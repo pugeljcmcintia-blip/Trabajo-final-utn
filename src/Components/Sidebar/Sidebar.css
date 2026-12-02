@@ -1,23 +1,53 @@
 aside {
     width: 35%;
-    min-width: 280px;
-    border-right: 1px solid #d1d7db;
+    min-width: 300px;
+    max-width: 480px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--wa-border);
     display: flex;
     flex-direction: column;
-    background-color: #ffffff;
-    overflow-y: auto;
+    background-color: var(--wa-panel);
+    overflow: hidden;
 }
 
-aside h1 {
-    background-color: #008069;
-    color: #ffffff;
-    padding: 16px;
-    font-size: 1.25rem;
+/* Barra superior del sidebar (logo + acciones) */
+.sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 59px;
+    flex-shrink: 0;
+    padding: 0 12px 0 16px;
+    background-color: var(--wa-header);
+}
+
+.sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--wa-text);
+}
+
+.sidebar__logo {
+    width: 26px;
+    height: 26px;
+    color: var(--wa-green);
+}
+
+.sidebar__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
 }
 
 @media (max-width: 768px) {
     aside {
         width: 100%;
         min-width: unset;
+        max-width: none;
     }
 }

@@ -1,5 +1,5 @@
-import Navbar from "../Components/Navbar/Navbar";
 import Sidebar from "../Components/Sidebar/Sidebar";
+import { LockIcon, WhatsAppLogo } from "../Components/Icons";
 import './HomeScreen.css'
 
 export default function HomeScreen() {
@@ -7,12 +7,17 @@ export default function HomeScreen() {
        <div className="app-layout home-view">
     <Sidebar />
     <main className="empty-chat">
-        <h2>Whatsapp Web</h2>
-        <p>No se ha seleccionado ningún contacto</p>
+        <div className="empty-chat__logo">
+            <WhatsAppLogo />
+        </div>
+        <h2>WhatsApp Web</h2>
+        <p>Envía y recibe mensajes sin necesidad de mantener tu teléfono conectado.</p>
+        <footer className="empty-chat__footer">
+            <LockIcon />
+            <span>Cifrado de extremo a extremo</span>
+        </footer>
     </main>
 </div>
 
     )
 }
-
-
